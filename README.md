@@ -1,5 +1,19 @@
 # typst-dstu-nure
 
+> [!TIP]
+> **Прочитайте лише цей блок.** Щоб написати звіт з лабораторної, практичної чи
+> курсової ХНУРЕ, достатньо дати вашому ШІ-агенту (Claude Code, Codex, Cursor
+> тощо) посилання на цей репозиторій:
+>
+> ```
+> Встанови скіл https://github.com/AyloRyd/typst-dstu-nure-skill і напиши за ним звіт до ...
+> ```
+>
+> Агент сам усе зробить: склонує скіл у потрібну теку, встановить Typst,
+> шаблон звітів і лінтер ДСТУ. Розбиратися з Typst, шаблоном чи правилами
+> ДСТУ 3008:2015 не потрібно: усе вже зроблено за вас, а скіл дає агенту
+> інструкції, щоб вам не довелося робити взагалі нічого.
+
 > [!NOTE]
 > Цей скіл існує заради Typst-пакета `nure` у трьох його варіантах:
 > - [linerds/typst-nure-template](https://github.com/linerds/typst-nure-template)
@@ -24,21 +38,42 @@
 
 ## Встановлення
 
-```bash
-git clone --recursive https://github.com/AyloRyd/typst-dstu-nure-skill.git <тека скілів агента>/typst-dstu-nure
-```
+Цей розділ — для агента, якому дали посилання на репозиторій. Людині нічого
+робити не треба.
 
-Тека скілів залежить від агента (`~/.claude/skills/`, `~/.agents/skills/`
-тощо). Тека скіла має називатися `typst-dstu-nure`, як поле `name` у
-`SKILL.md`. `--recursive` підтягує підмодулі з шаблонами, без них скіл не
-працює (якщо забули — `git submodule update --init`).
+1. Склонуйте скіл разом із підмодулями в теку скілів свого агента (напр.
+   `~/.claude/skills/` для Claude Code, `~/.agents/skills/` для Codex, Cursor
+   і OpenCode). Тека має називатися `typst-dstu-nure`, як поле `name` у
+   `SKILL.md`:
 
-Typst-пакет `nure` підключіть симлінком на шаблон зі скіла:
+   ```bash
+   git clone --recursive https://github.com/AyloRyd/typst-dstu-nure-skill.git <тека скілів>/typst-dstu-nure
+   ```
 
-```bash
-mkdir -p ~/.local/share/typst/packages/local/nure
-ln -s <тека скіла>/vendor/linerds ~/.local/share/typst/packages/local/nure/0.3.0
-```
+   Якщо скіл уже є, оновіть його: `git pull --recurse-submodules` і
+   `git submodule update --init`.
+
+2. Перевірте `typst --version`. Потрібен Typst 0.15 або новіший; якщо його
+   немає чи він старіший, встановіть через пакетний менеджер системи або з
+   [релізів Typst](https://github.com/typst/typst/releases).
+
+3. Підключіть шаблон як локальний Typst-пакет:
+
+   ```bash
+   mkdir -p ~/.local/share/typst/packages/local/nure
+   ln -sfn <тека скіла>/vendor/linerds ~/.local/share/typst/packages/local/nure/0.3.0
+   ```
+
+   (на macOS тека пакетів — `~/Library/Application Support/typst/packages/`).
+
+4. Встановіть лінтер [dsty](https://github.com/linerds/dsty): готовий бінарник
+   з його релізів у теку з `PATH` або `cargo install --git https://github.com/linerds/dsty`.
+
+5. Коротко скажіть користувачеві, що встановлено. Якщо ваш агент підхоплює нові
+   скіли лише в новій сесії, далі працюйте за `<тека скіла>/SKILL.md` напряму.
+
+Для команд, які потребують прав адміністратора (`sudo`), дайте користувачеві
+одну готову команду замість того, щоб просити його розбиратися самому.
 
 ## Вибір шаблону
 
